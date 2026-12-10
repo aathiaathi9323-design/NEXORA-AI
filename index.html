@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d19;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;background:#111a2c;
+ border-bottom:1px solid #263650;
+}
+header h1{margin:0;color:#63d8ff}
+header p{color:#9aacc5;margin-bottom:0}
+main{padding:20px;max-width:700px;margin:auto}
+.card{
+ background:#121e32;padding:20px;
+ border:1px solid #293d5d;
+ border-radius:16px;margin-bottom:18px;
+}
+h2{font-size:19px}
+#chat{
+ height:300px;overflow-y:auto;
+ background:#080f1e;padding:12px;
+ border-radius:12px;
+}
+.msg{padding:10px;margin:8px 0;border-radius:10px}
+.user{background:#174a70;text-align:right}
+.bot{background:#25344c}
+.controls{display:flex;gap:8px;margin-top:12px}
+input{
+ flex:1;min-width:0;padding:13px;
+ border-radius:10px;border:1px solid #456080;
+ background:#091426;color:white;
+}
+button{
+ padding:12px;border:0;border-radius:10px;
+ background:#16a9d8;color:white;font-weight:bold;
+}
+.wide{width:100%;margin-top:10px}
+.status{color:#60e6b1}
+</style>
+</head>
+<body>
+<header>
+<h1>✦ NEXORA AI</h1>
+<p>My Personal AI Assistant</p>
+</header>
+
+<main>
+<div class="card">
+<h2>Welcome, Aathi 👋</h2>
+<p>Your personal assistant is ready.</p>
+<p class="status">● System Online</p>
+</div>
+
+<div class="card">
+<h2>AI Chat Assistant</h2>
+<div id="chat">
+<div class="msg bot">Hello! I am NEXORA AI. How can I help you?</div>
+</div>
+<div class="controls">
+<input id="message" placeholder="Type your message...">
+<button onclick="sendMessage()">SEND</button>
+</div>
+<button class="wide" onclick="startVoice()">🎙 Voice Input</button>
+</div>
+
+<div class="card">
+<h2>Quick Tools</h2>
+<button class="wide" onclick="showTime()">🕒 Current Time</button>
+<button class="wide" onclick="speak('Hello Aathi. NEXORA AI is ready.')">🔊 Test Voice</button>
+<p id="result"></p>
+</div>
+</main>
+
+<script>
+const chat=document.getElementById("chat");
+
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="msg "+type;
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function sendMessage(){
+ const input=document.getElementById("message");
+ const text=input.value.trim();
+ if(!text)return;
+ addMessage(text,"user");
+ input.value="";
+ const reply="Hello! I received your message. I am NEXORA AI, your personal assistant.";
+ setTimeout(()=>addMessage(reply,"bot"),500);
+}
+
+function speak(text){
+ if(!("speechSynthesis" in window)){
+ alert("Voice not supported in this browser.");
+ return;
+ }
+ speechSynthesis.cancel();
+ const speech=new SpeechSynthesisUtterance(text);
+ speech.lang="en-IN";
+ speechSynthesis.speak(speech);
+}
+
+function startVoice(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+ alert("Voice input is not supported in this browser.");
+ return;
+ }
+ const recognition=new SpeechRecognition();
+ recognition.lang="en-IN";
+ recognition.onresult=(event)=>{
+ document.getElementById("message").value=
+ event.results[0][0].transcript;
+ };
+ recognition.start();
+}
+
+function showTime(){
+ document.getElementById("result").textContent=
+ new Date().toLocaleString();
+}
+</script>
+</body>
+</html>
